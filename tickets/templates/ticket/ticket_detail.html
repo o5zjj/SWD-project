@@ -1,0 +1,38 @@
+
+{% extends 'ticket/base.html' %}
+
+{% block content %}
+
+<h2>Ticket #{{ ticket.id }}</h2>
+
+<p><strong>Title:</strong> {{ ticket.title }}</p>
+
+<p><strong>Description:</strong></p>
+<p>{{ ticket.desc }}</p>
+
+<p><strong>Category:</strong> {{ ticket.category }}</p>
+<p><strong>Priority:</strong> {{ ticket.priority }}</p>
+<p><strong>Status:</strong> {{ ticket.status }}</p>
+<p><strong>Owner:</strong> {{ ticket.owner.username }}</p>
+
+<p>
+    <strong>Assigned To:</strong>
+    {{ ticket.assigned_to.username|default:"Unassigned" }}
+</p>
+
+<p><strong>Created:</strong> {{ ticket.created }}</p>
+<p><strong>Last Updated:</strong> {{ ticket.updated }}</p>
+
+<hr>
+
+<a href="{% url 'ticket_update' ticket.pk %}">Edit</a>
+|
+<a href="{% url 'ticket_assign' ticket.pk %}">Assign</a>
+|
+<a href="{% url 'ticket_status_update' ticket.pk %}">Update Status</a>
+|
+<a href="{% url 'ticket_delete' ticket.pk %}">Delete</a>
+|
+<a href="{% url 'ticket_list' %}">Back</a>
+
+{% endblock %}

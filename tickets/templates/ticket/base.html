@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Incident Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #293747;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+        }
+
+        main {
+            background-color: white;
+            margin: 25px auto;
+            padding: 20px;
+            max-width: 1000px;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        input, select, textarea {
+            padding: 8px;
+            border: 1px solid #aaa;
+            max-width: 95%;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #293747;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #245a91;
+        }
+
+        .errorlist {
+            color: darkred;
+        }
+
+        .danger {
+            background-color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Cyber Incident Management System</h2>
+
+        {% if user.is_authenticated %}
+            <p>Logged in as: {{ user.username }}</p>
+
+            <nav>
+                <a href="{% url 'ticket_list' %}">Home</a>
+                <a href="{% url 'ticket_create' %}">Create Ticket</a>
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'admin:index' %}">Admin Panel</a>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            </nav>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

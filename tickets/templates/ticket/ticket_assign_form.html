@@ -1,0 +1,27 @@
+
+{% extends 'ticket/base.html' %}
+
+{% block content %}
+
+<h2>Assign Ticket</h2>
+
+<p><strong>Ticket:</strong> {{ ticket.title }}</p>
+
+<p>
+    <strong>Currently Assigned To:</strong>
+    {{ ticket.assigned_to.username|default:"Unassigned" }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Assign Ticket</button>
+</form>
+
+<br>
+
+<a href="{% url 'ticket_detail' ticket.pk %}">Cancel</a>
+
+{% endblock %}
